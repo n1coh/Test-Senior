@@ -1,0 +1,9 @@
+services:
+  php:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: fleet_php
+    working_dir: /app
+    volumes:
+      - .:/app
