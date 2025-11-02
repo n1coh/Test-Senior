@@ -1,0 +1,92 @@
+.action-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background: white;
+  border: 1px solid #e1e4e8;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.select-all-container {
+  flex: 1;
+  min-width: 200px;
+}
+
+.select-all-label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+  font-weight: 500;
+  color: #24292f;
+  user-select: none;
+}
+
+.select-all-checkbox {
+  width: 1.25rem;
+  height: 1.25rem;
+  cursor: pointer;
+  accent-color: #0969da;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.action-button {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.duplicate-button {
+  background: #0969da;
+  color: white;
+}
+
+.duplicate-button:hover {
+  background: #0550ae;
+}
+
+.duplicate-button:active {
+  background: #033d8b;
+}
+
+.delete-button {
+  background: #cf222e;
+  color: white;
+}
+
+.delete-button:hover {
+  background: #a40e26;
+}
+
+.delete-button:active {
+  background: #82071e;
+}
+
+@media (max-width: 640px) {
+  .action-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .action-buttons {
+    justify-content: stretch;
+  }
+
+  .action-button {
+    flex: 1;
+  }
+}
