@@ -5,6 +5,8 @@
         "behat/behat": "*"
     },
     "require-dev": {
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^12"
     },
     "config": {
         "preferred-install": {
@@ -17,7 +19,15 @@
     },
     "autoload": {
         "psr-4": {
-            "App\\": "src/"
+            "App\\": "src/",
+            "App\\Command\\": "src/Application/Command/",
+            "App\\Domain\\": "src/Domain/",
+            "App\\Infra\\": "src/Infra/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "App\\Tests\\": "tests/"
         }
     }
 }
