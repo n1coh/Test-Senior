@@ -1,6 +1,14 @@
 # Executables (local)
 DOCKER_COMP = docker compose
 
+.DEFAULT_GOAL := help
+
+# Help command
+help: ## Show this help message
+	@echo 'Usage: make [target]'
+	@echo ''
+	@echo 'Available targets:'
+	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-15s\033[0m %s\n", $$1, $$2}'
 # Setup commands
 setup: build composer-install ## Installation complète du projet
 
@@ -43,25 +51,3 @@ phpstan-baseline: ## Génère un baseline PHPStan
 	@$(DOCKER_COMP) run --rm php vendor/bin/phpstan analyse --generate-baseline
 
 qa: test phpunit phpstan ## Lance tous les tests de qualité (Behat + PHPUnit + PHPStan)
-
-# Fleet CLI commands
-fleet-create: ## Crée une nouvelle flotte (usage: make fleet-create USER_ID=<userId>)
-	@if [ -z "$(USER_ID)" ]; then \
-		echo "$(YELLOW)Usage: make fleet-create USER_ID=<userId>$(NC)"; \
-		exit 1; \
-	fi
-	@$(DOCKER_COMP) run --rm php ./fleet create $(USER_ID)
-
-fleet-register: ## Enregistre un véhicule (usage: make fleet-register FLEET_ID=<fleetId> PLATE=<plateNumber>)
-	@if [ -z "$(FLEET_ID)" ] || [ -z "$(PLATE)" ]; then \
-		echo "$(YELLOW)Usage: make fleet-register FLEET_ID=<fleetId> PLATE=<plateNumber>$(NC)"; \
-		exit 1; \
-	fi
-	@$(DOCKER_COMP) run --rm php ./fleet register-vehicle $(FLEET_ID) $(PLATE)
-
-fleet-localize: ## Localise un véhicule (usage: make fleet-localize FLEET_ID=<fleetId> PLATE=<plate> LAT=<lat> LNG=<lng> [ALT=<alt>])
-	@if [ -z "$(FLEET_ID)" ] || [ -z "$(PLATE)" ] || [ -z "$(LAT)" ] || [ -z "$(LNG)" ]; then \
-		echo "$(YELLOW)Usage: make fleet-localize FLEET_ID=<fleetId> PLATE=<plate> LAT=<lat> LNG=<lng> [ALT=<alt>]$(NC)"; \
-		exit 1; \
-	fi
-	@$(DOCKER_COMP) run --rm php ./fleet localize-vehicle $(FLEET_ID) $(PLATE) $(LAT) $(LNG) $(if $(ALT),$(ALT),)
